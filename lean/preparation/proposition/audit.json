@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two-site case is included and is treated explicitly in §4.1 of the Motzkin paper.",
+      "clause": "spin-chain-domain",
+      "conclusion": "The annihilation condition ranges over the full complex coordinate space at each admissible N.",
+      "definitions": "A tensor basis element is specified by its letter at each of N sites, with u, f, d sent to 0, 1, 2 in that order.",
+      "dependencies": "Pronko, arXiv:2504.00835v3, §§2–3 and §4.1.",
+      "hypotheses": "The bound N ≥ 2 makes the adjacent sites distinct and agrees with the chain model in the source.",
+      "nonvacuity": "Already for N = 2 the tensor basis has nine words.",
+      "quantifiers": "All lengths N ≥ 2 and all vectors in the corresponding spin space.",
+      "scope_and_credit": "This is the uncolored spin-1 chain considered in Pronko’s Motzkin paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the positive and negative square appear, and the exponent-zero entry is the identity.",
+      "clause": "signed-global-operators",
+      "conclusion": "The values sigma N 1 and sigma N (−1) are exactly the two global matrices in Eq. (3.7).",
+      "definitions": "The five indices represent −2, −1, 0, 1 and 2 in order, with the two-step powers, identity and unit-entry one-step matrices from the source.",
+      "dependencies": "Pronko, arXiv:2504.00835v3, Eq. (2.1) and Conjecture 2, Eq. (3.7).",
+      "hypotheses": "The local matrix at site i acts in the ordered basis u, f, d. Operators on distinct sites give the product of the corresponding entries.",
+      "nonvacuity": "For N = 2 the input word ff connects with coefficient one to uf under Σ⁺ and to df under Σ⁻.",
+      "quantifiers": "Every exponent vector with sum +1 or −1 enters the respective finite sum.",
+      "scope_and_credit": "The unit matrix entries and global sum are due to Pronko. The local step Sig_apply in the fixed TrureTuring proof of Motzkin Conjecture 2 is prior evidence for the height formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 2 the sum contains both ordered terms Π₁,₂ and Π₂,₁. Retaining the order preserves the asymmetry of F.",
+      "clause": "periodic-hamiltonian",
+      "conclusion": "The sum is the source’s Hᴾᵉʳⁱᵒᵈⁱᶜ and is used in the energy eigenvector equation.",
+      "definitions": "The three half outer products use the differences uf − fu, df − fd, and ud − ff. Their entries are real, so the transpose gives the same matrix as the conjugate transpose. onPair inserts the identity on all spectator sites.",
+      "dependencies": "Pronko, arXiv:2504.00835v3, Eqs. (2.4), (3.1)–(3.3) and §4.1.",
+      "hypotheses": "N ≥ 2 ensures the ordered pair has distinct sites, and finRotate supplies the successor modulo N.",
+      "nonvacuity": "For N = 2 both terms act as identity on the nonzero vector |uf⟩ − |fu⟩, giving energy 2.",
+      "quantifiers": "One ordered nearest-neighbor term for each of the N sites.",
+      "scope_and_credit": "Pronko’s periodic Hamiltonian is taken from the Motzkin paper cited as reference [25] in the Fredkin preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no evenness or ground-energy restriction. The c = 1 sector is excluded.",
+      "clause": "translation-eigenvector",
+      "conclusion": "Each vector in the source’s nontrivial translation sectors satisfies the hypothesis.",
+      "definitions": "rotateWord is precomposition by the inverse site successor on basis words. translate uses the inverse permutation of words to read input coordinates, realising C|a₁,…,aₙ⟩ = |aₙ,a₁,…,aₙ₋₁⟩.",
+      "dependencies": "Fredkin preprint §2.1 explains cyclic shift and common eigenstate labels, §3.1 Conjecture 1 supplies C ≠ 1, and Motzkin Eq. (3.4) gives the same site shift.",
+      "hypotheses": "The three requirements are the nonzero-vector condition and the two eigenvector equations, with c ≠ 1.",
+      "nonvacuity": "For N = 2 the vector |uf⟩ − |fu⟩ is a common eigenvector with (E,c) = (2,−1).",
+      "quantifiers": "For each N, all nonzero common eigenvectors are in scope, with both eigenvalues quantified over ℂ.",
+      "scope_and_credit": "Pronko’s shorthand C ≠ 1 refers here to the eigenvalue on the chosen translation sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both signs occur in one conjunction at every N ≥ 2, including N = 2.",
+      "clause": "both-annihilations",
+      "conclusion": "The two matrix-vector products each vanish. Lean records the positive proposition.",
+      "definitions": "mulVec applies the frozen finite matrix to the coordinate vector, and 0 is the zero vector.",
+      "dependencies": "Fredkin preprint §3.1 Conjecture 1 and its spin-1 counterpart in §5.",
+      "hypotheses": "The entailment retains the Hamiltonian and nontrivial translation eigenvector assumptions.",
+      "nonvacuity": "The explicit two-site eigenvector makes the hypotheses nonempty, and the proof uses the height preserved by the cyclic permutation at every N.",
+      "quantifiers": "For every admissible common eigenvector, both equations hold for that vector.",
+      "scope_and_credit": "Andrei G. Pronko posed the counterpart in 2025. The reviewed Lean solution proves it on the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32d4c2fb99105f7015d00f55fb1e218b57848b0237507538be3f729a1f15b937",
+  "repository": "lean4human/L4H-20261209-001541-7961-pronko-2025-motzkin-noncyclic-annihilation",
+  "reviewer_operation": "site-review-e2K0isB0G8v7G_C-yAVtjuXxc4MZv-OKg3ew01bxxQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Fredkin preprint supplies the analogue, eigenvector condition and annihilation of both signs. Reference [25] supplies the spin-1 matrices, global sums, ordered periodic bond Hamiltonian and the shift. Both translations of the published statement and the frozen Lean target use these definitions, quantify all chain lengths in the distinct-site range and assert both annihilation equations. The two-site example confirms the lower boundary. No extra parity, energy or spin-projection condition is used. The attribution to sole author Andrei G. Pronko and the 2025 open-question registration are supported by the preprint.",
+  "source_digest": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f",
+  "target_id": "proposition"
+}
