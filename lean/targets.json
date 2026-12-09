@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001541-7961-pronko-2025-motzkin-noncyclic-annihilation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $N\\ge 2$, consider the periodic spin-$1$ Motzkin chain on $(\\mathbb C^3)^{\\otimes N}$ with ordered site basis $(u,f,d)$. Use the local spin matrices and the global operators\n$$\ns^+=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\n\\qquad s^-=(s^+)^{\\mathsf T},\\qquad\n\\Sigma^\\pm=\\sum_{\\substack{r\\in\\{-2,-1,0,1,2\\}^N\\\\ \\sum_i r_i=\\pm1}}\ns^{r_1}\\otimes\\cdots\\otimes s^{r_N}.\n$$\nHere $s^0=I$, $s^{\\pm1}=s^\\pm$, and $s^{\\pm2}=(s^\\pm)^2$. The local projector and periodic Hamiltonian are\n$$\n\\Pi=\\frac12\\sum_{w\\in\\{|uf\\rangle-|fu\\rangle,\\ |df\\rangle-|fd\\rangle,\\ |ud\\rangle-|ff\\rangle\\}} |w\\rangle\\langle w|,\n\\qquad H_N=\\sum_{j=1}^N\\Pi_{j,j+1}.\n$$\nIn $\\Pi_{j,j+1}$, the first factor acts on site $j$ and the second on site $j+1$, with indices taken modulo $N$. The one-site translation $C_N$ acts by $C_N|a_1,\\ldots,a_N\\rangle=|a_N,a_1,\\ldots,a_{N-1}\\rangle$. Prove or disprove that every nonzero common eigenvector $\\psi$ of $H_N$ and $C_N$ with translation eigenvalue $c\\ne1$ satisfies\n$$\n\\Sigma^+\\psi=0,\\qquad \\Sigma^-\\psi=0.\n$$",
+          "title": "Pronko’s annihilation conjecture for nontrivial translation eigenstates of the periodic Motzkin chain",
+          "value": "The statement determines whether the two nonlocal spin-changing operators act only on the translation-invariant part of the eigenspaces of the periodic Motzkin Hamiltonian."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 2$。考虑周期自旋 $1$ Motzkin 链，态空间为 $(\\mathbb C^3)^{\\otimes N}$，每个格点的有序基为 $(u,f,d)$。局部自旋矩阵和全链升降算子如下。\n$$\ns^+=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\n\\qquad s^-=(s^+)^{\\mathsf T},\\qquad\n\\Sigma^\\pm=\\sum_{\\substack{r\\in\\{-2,-1,0,1,2\\}^N\\\\ \\sum_i r_i=\\pm1}}\ns^{r_1}\\otimes\\cdots\\otimes s^{r_N}.\n$$\n其中 $s^0=I$，$s^{\\pm1}=s^\\pm$，$s^{\\pm2}=(s^\\pm)^2$。局部投影及周期哈密顿量为\n$$\n\\Pi=\\frac12\\sum_{w\\in\\{|uf\\rangle-|fu\\rangle,\\ |df\\rangle-|fd\\rangle,\\ |ud\\rangle-|ff\\rangle\\}} |w\\rangle\\langle w|,\n\\qquad H_N=\\sum_{j=1}^N\\Pi_{j,j+1}.\n$$\n$\\Pi_{j,j+1}$ 的第一因子作用于格点 $j$，第二因子作用于格点 $j+1$，下标按模 $N$ 计算。一步平移 $C_N$ 满足 $C_N|a_1,\\ldots,a_N\\rangle=|a_N,a_1,\\ldots,a_{N-1}\\rangle$。证明或否证，若非零态 $\\psi$ 是 $H_N$ 与 $C_N$ 的共同本征向量，且平移本征值 $c\\ne1$，则\n$$\n\\Sigma^+\\psi=0,\\qquad \\Sigma^-\\psi=0.\n$$",
+          "title": "Pronko 的周期 Motzkin 链非平凡平移本征态湮灭猜想",
+          "value": "该命题判定两个改变总自旋投影的非局部算子是否只在周期 Motzkin 哈密顿量各本征空间的平移不变部分起作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei G. Pronko"
+        ],
+        "locator": "§5, paragraph beginning “Conjecture 1 can also be formulated”, printed p. 12. See §3.1, Conjecture 1, p. 7, for the eigenstate condition and §2.1, pp. 3–4, for the action of translation.",
+        "path": "README.md",
+        "prior_credit": "Pronko's earlier paper Periodic Motzkin chain: Ground states and symmetries supplies the periodic spin-1 Hamiltonian and the raising and lowering operators (Conjecture 2). The fixed TrureTuring result for that conjecture gives the matrix-entry formula used in the proof of the translation statement.",
+        "revision": "ec39ff739106cd2e71f751fd5073fa1c1998099d",
+        "sha256": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f"
+      },
+      "state": "preparing",
+      "target_digest": "eedd5371a451fbdd67015e0ba703c996edc91abfa9dadbca60f408c6296d46e5"
+    }
+  }
 }
