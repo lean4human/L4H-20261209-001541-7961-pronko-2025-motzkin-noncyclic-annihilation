@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "periodic spin-$1$ Motzkin chain on $(\\mathbb C^3)^{\\otimes N}$ with ordered site basis $(u,f,d)$",
+      "id": "spin-chain-domain",
+      "lean_fragment": "abbrev MotzkinWord (N : ℕ) := Fin N → Fin 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $s^0=I$, $s^{\\pm1}=s^\\pm$, and $s^{\\pm2}=(s^\\pm)^2$.",
+      "id": "signed-global-operators",
+      "lean_fragment": "∑ r ∈ (Finset.univ.filter fun r : Fin N → Fin 5 => (∑ i, exponent (r i)) = e),\n      ∏ i, localPower (r i) (a i) (b i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $\\Pi_{j,j+1}$, the first factor acts on site $j$ and the second on site $j+1$, with indices taken modulo $N$.",
+      "id": "periodic-hamiltonian",
+      "lean_fragment": "∑ i : Fin N, onPair i (finRotate N i) localProjector",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$N\\ge2$. The vector $\\psi$ is nonzero and $H_N\\psi=E\\psi$, $C_N\\psi=c\\psi$ for scalars $E,c\\in\\mathbb C$ with $c\\ne1$.",
+      "id": "translation-eigenvector",
+      "lean_fragment": "∀ (ψ : MotzkinWord N → ℂ) (E c : ℂ),\n      ψ ≠ 0 →\n      (MotzkinAnnihilation.hamiltonian N).mulVec ψ = E • ψ →\n      MotzkinAnnihilation.translate ψ = c • ψ →\n      c ≠ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Sigma^+\\psi=0,\\qquad \\Sigma^-\\psi=0.",
+      "id": "both-annihilations",
+      "lean_fragment": "(MotzkinAnnihilation.sigma N 1).mulVec ψ = 0 ∧\n      (MotzkinAnnihilation.sigma N (-1)).mulVec ψ = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec39ff739106cd2e71f751fd5073fa1c1998099d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the two spin-1 sums, the oriented periodic bonds and one-site translation. The verified solution uses the fact that the matrix entries depend on total height, which translation preserves.",
+      "credit": "Andrei G. Pronko formulated the spin-1 counterpart in §5 of the Fredkin preprint, arXiv:2507.18291v2 (30 September 2025). His Motzkin paper, arXiv:2504.00835v3, supplies the model and operators. The fixed TrureTuring Motzkin Conjecture 2 proof records the height calculation.",
+      "motivation": "Pronko asks whether the spin-1 raising and lowering operators vanish on all nontrivial translation sectors of the periodic Motzkin Hamiltonian.",
+      "statement": "For each $N\\ge 2$, consider the periodic spin-$1$ Motzkin chain on $(\\mathbb C^3)^{\\otimes N}$ with ordered site basis $(u,f,d)$. Use the local spin matrices and the global operators\n$$\ns^+=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\n\\qquad s^-=(s^+)^{\\mathsf T},\\qquad\n\\Sigma^\\pm=\\sum_{\\substack{r\\in\\{-2,-1,0,1,2\\}^N\\\\ \\sum_i r_i=\\pm1}}\ns^{r_1}\\otimes\\cdots\\otimes s^{r_N}.\n$$\nHere $s^0=I$, $s^{\\pm1}=s^\\pm$, and $s^{\\pm2}=(s^\\pm)^2$. The local projector and periodic Hamiltonian are\n$$\n\\Pi=\\frac12\\sum_{w\\in\\{|uf\\rangle-|fu\\rangle,\\ |df\\rangle-|fd\\rangle,\\ |ud\\rangle-|ff\\rangle\\}} |w\\rangle\\langle w|,\n\\qquad H_N=\\sum_{j=1}^N\\Pi_{j,j+1}.\n$$\nIn $\\Pi_{j,j+1}$, the first factor acts on site $j$ and the second on site $j+1$, with indices taken modulo $N$. The one-site translation $C_N$ acts by $C_N|a_1,\\ldots,a_N\\rangle=|a_N,a_1,\\ldots,a_{N-1}\\rangle$. Prove or disprove that every nonzero common eigenvector $\\psi$ of $H_N$ and $C_N$ with translation eigenvalue $c\\ne1$ satisfies\n$$\n\\Sigma^+\\psi=0,\\qquad \\Sigma^-\\psi=0.\n$$",
+      "title": "Pronko’s annihilation conjecture for nontrivial translation eigenstates of the periodic Motzkin chain"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了两个算子和、有序周期边与一步平移。经验证的证明使用矩阵元的总高度公式以及平移保持总高度的事实。",
+      "credit": "Andrei G. Pronko 在 Fredkin 预印本 arXiv:2507.18291v2（2025 年 9 月 30 日）第 5 节提出自旋 1 对应问题，其 Motzkin 前作 arXiv:2504.00835v3 给出模型和算子。固定版本的 TrureTuring Motzkin 猜想 2 证明记录了总高度计算。",
+      "motivation": "Pronko 询问周期 Motzkin 链的两个自旋 1 升降算子是否湮灭哈密顿量的所有非平凡平移本征态。",
+      "statement": "设 $N\\ge 2$。考虑周期自旋 $1$ Motzkin 链，态空间为 $(\\mathbb C^3)^{\\otimes N}$，每个格点的有序基为 $(u,f,d)$。局部自旋矩阵和全链升降算子如下。\n$$\ns^+=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\n\\qquad s^-=(s^+)^{\\mathsf T},\\qquad\n\\Sigma^\\pm=\\sum_{\\substack{r\\in\\{-2,-1,0,1,2\\}^N\\\\ \\sum_i r_i=\\pm1}}\ns^{r_1}\\otimes\\cdots\\otimes s^{r_N}.\n$$\n其中 $s^0=I$，$s^{\\pm1}=s^\\pm$，$s^{\\pm2}=(s^\\pm)^2$。局部投影及周期哈密顿量为\n$$\n\\Pi=\\frac12\\sum_{w\\in\\{|uf\\rangle-|fu\\rangle,\\ |df\\rangle-|fd\\rangle,\\ |ud\\rangle-|ff\\rangle\\}} |w\\rangle\\langle w|,\n\\qquad H_N=\\sum_{j=1}^N\\Pi_{j,j+1}.\n$$\n$\\Pi_{j,j+1}$ 的第一因子作用于格点 $j$，第二因子作用于格点 $j+1$，下标按模 $N$ 计算。一步平移 $C_N$ 满足 $C_N|a_1,\\ldots,a_N\\rangle=|a_N,a_1,\\ldots,a_{N-1}\\rangle$。证明或否证，若非零态 $\\psi$ 是 $H_N$ 与 $C_N$ 的共同本征向量，且平移本征值 $c\\ne1$，则\n$$\n\\Sigma^+\\psi=0,\\qquad \\Sigma^-\\psi=0.\n$$",
+      "title": "Pronko 的周期 Motzkin 链非平凡平移本征态湮灭猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001541-7961-pronko-2025-motzkin-noncyclic-annihilation",
+  "review_scope": {
+    "boundary_cases": "The model and target include N = 2 with both periodic bonds. One site contributes only trivial translation. The spin-1 operators use all five exponents and both signs.",
+    "correspondence": {
+      "conclusion": "The two operators Σ⁺ and Σ⁻ each annihilate ψ.",
+      "correspondence": "Tensor basis words become functions Fin N → Fin 3. Matrix row-column products implement the tensor entries of the global operators. Local bonds act as identity at spectator sites. The shift of a word moves each letter to the succeeding site, so translated coefficients are read at the inverse-shifted word.",
+      "definitions": "The Motzkin paper defines the ordered spin basis and unit-entry local matrices in Eq. (2.1), the U, D and F projectors in Eq. (2.4), the cyclic Hamiltonian in Eq. (3.1), the shift in Eq. (3.4), and the signed global sums in Eq. (3.7), using the PDF equation numbering.",
+      "hypotheses": "Take any N ≥ 2, nonzero vector ψ in the periodic spin-1 Hilbert space, and common energy and one-site translation eigenvalues E and c, with c ≠ 1.",
+      "reviewer": "site-review-e2K0isB0G8v7G_C-yAVtjuXxc4MZv-OKg3ew01bxxQU",
+      "scope": "This is the spin-1 counterpart of the Fredkin conjecture. Both signs are asserted at every admissible chain length, and the quantifier includes every energy and every nontrivial translation sector. The Motzkin model's own Conjecture 2 concerns fixed ground-state ladders and commutation.",
+      "source_statement": "Andrei G. Pronko, Symmetries of the periodic Fredkin chain, arXiv:2507.18291v2, §5, printed page 12, paragraph beginning “Conjecture 1 can also be formulated”, transfers §3.1 Conjecture 1 to the periodic Motzkin chain. Reference [25] gives the concrete spin-1 model, arXiv:2504.00835v3."
+    },
+    "dependencies": "The two fixed arXiv preprints, the original publication revision, and the topic’s Lean 4.35.0 environment with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "All periodic chain lengths N ≥ 2, the entire complex tensor-product space on the three letters, and all common eigensectors with c ≠ 1.",
+    "nonvacuity": "At N = 2 the vector |uf⟩ − |fu⟩ has translation eigenvalue −1 and energy 2: each ordered bond acts by its U summand as the identity on this vector. For every N ≥ 2 the translation also has an orbit of length N on words with one u and all other letters f. Its Fourier modes have nonunit translation eigenvalues. As the Hamiltonian is Hermitian and commutes with translation, it has eigenvectors in each such sector.",
+    "preparer": "site-publication-ec39ff739106cd2e71f751fd5073fa1c1998099d",
+    "reviewer": "site-review-e2K0isB0G8v7G_C-yAVtjuXxc4MZv-OKg3ew01bxxQU",
+    "source_sha256": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f",
+    "target_digest": "eedd5371a451fbdd67015e0ba703c996edc91abfa9dadbca60f408c6296d46e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei G. Pronko"
+    ],
+    "locator": "§5, paragraph beginning “Conjecture 1 can also be formulated”, printed p. 12. See §3.1, Conjecture 1, p. 7, for the eigenstate condition and §2.1, pp. 3–4, for the action of translation.",
+    "path": "README.md",
+    "prior_credit": "Pronko's earlier paper Periodic Motzkin chain: Ground states and symmetries supplies the periodic spin-1 Hamiltonian and the raising and lowering operators (Conjecture 2). The fixed TrureTuring result for that conjecture gives the matrix-entry formula used in the proof of the translation statement.",
+    "revision": "ec39ff739106cd2e71f751fd5073fa1c1998099d",
+    "sha256": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f"
+  },
+  "source_digest": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f",
+  "sources": {
+    "README.md": {
+      "sha256": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\nopen scoped BigOperators\n\nabbrev MotzkinWord (N : ℕ) := Fin N → Fin 3\n\ndef MotzkinAnnihilation.height : Fin 3 → ℤ := ![1, 0, -1]\n\ndef MotzkinAnnihilation.totalHeight {N : ℕ} (a : MotzkinWord N) : ℤ :=\n  ∑ i, height (a i)\n\ndef MotzkinAnnihilation.raising : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![0, 1, 0; 0, 0, 1; 0, 0, 0]\n\ndef MotzkinAnnihilation.lowering : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![0, 0, 0; 1, 0, 0; 0, 1, 0]\n\ndef MotzkinAnnihilation.exponent (r : Fin 5) : ℤ := (r.val : ℤ) - 2\n\ndef MotzkinAnnihilation.localPower : Fin 5 → Matrix (Fin 3) (Fin 3) ℂ\n  | 0 => lowering ^ 2\n  | 1 => lowering\n  | 2 => 1\n  | 3 => raising\n  | 4 => raising ^ 2\n\n/-- The tensor-product matrix entries of Pronko's sum over local exponents. -/\ndef MotzkinAnnihilation.sigma (N : ℕ) (e : ℤ) :\n    Matrix (MotzkinWord N) (MotzkinWord N) ℂ :=\n  fun a b =>\n    ∑ r ∈ (Finset.univ.filter fun r : Fin N → Fin 5 => (∑ i, exponent (r i)) = e),\n      ∏ i, localPower (r i) (a i) (b i)\n\ndef MotzkinAnnihilation.pairKet (x y : Fin 3) : Fin 3 × Fin 3 → ℂ :=\n  Pi.single (x, y) 1\n\nnoncomputable def MotzkinAnnihilation.halfProjector (v : Fin 3 × Fin 3 → ℂ) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  (1 / 2 : ℂ) • Matrix.vecMulVec v v\n\n/-- The three real difference vectors give the projectors U, D and F. -/\nnoncomputable def MotzkinAnnihilation.localProjector :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  halfProjector (pairKet 0 1 - pairKet 1 0) +\n  halfProjector (pairKet 2 1 - pairKet 1 2) +\n  halfProjector (pairKet 0 2 - pairKet 1 1)\n\ndef MotzkinAnnihilation.onPair {N : ℕ} (i j : Fin N)\n    (P : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) :\n    Matrix (MotzkinWord N) (MotzkinWord N) ℂ :=\n  fun a b =>\n    if ∀ k, k ≠ i → k ≠ j → a k = b k then\n      P (a i, a j) (b i, b j)\n    else 0\n\nnoncomputable def MotzkinAnnihilation.hamiltonian (N : ℕ) :\n    Matrix (MotzkinWord N) (MotzkinWord N) ℂ :=\n  ∑ i : Fin N, onPair i (finRotate N i) localProjector\n\n/-- Right cyclic shift on basis words. -/\ndef MotzkinAnnihilation.rotateWord (N : ℕ) : Equiv.Perm (MotzkinWord N) where\n  toFun a := a ∘ (finRotate N).symm\n  invFun a := a ∘ finRotate N\n  left_inv a := by\n    funext i\n    exact congrArg a ((finRotate N).symm_apply_apply i)\n  right_inv a := by\n    funext i\n    exact congrArg a ((finRotate N).apply_symm_apply i)\n\n/-- The coordinate of a translated vector comes from the inverse-shifted word. -/\ndef MotzkinAnnihilation.translate {N : ℕ} (ψ : MotzkinWord N → ℂ) :\n    MotzkinWord N → ℂ :=\n  fun a => ψ ((rotateWord N).symm a)\n\n/-- Spin-1 counterpart of Conjecture 1 in Pronko's Fredkin paper, §5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 2 ≤ N →\n    ∀ (ψ : MotzkinWord N → ℂ) (E c : ℂ),\n      ψ ≠ 0 →\n      (MotzkinAnnihilation.hamiltonian N).mulVec ψ = E • ψ →\n      MotzkinAnnihilation.translate ψ = c • ψ →\n      c ≠ 1 →\n      (MotzkinAnnihilation.sigma N 1).mulVec ψ = 0 ∧\n      (MotzkinAnnihilation.sigma N (-1)).mulVec ψ = 0\n",
+    "state": "preparing",
+    "target_digest": "eedd5371a451fbdd67015e0ba703c996edc91abfa9dadbca60f408c6296d46e5"
+  },
+  "target_id": "proposition"
+}

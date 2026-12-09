@@ -24,6 +24,30 @@
           "value": "该命题判定两个改变总自旋投影的非局部算子是否只在周期 Motzkin 哈密顿量各本征空间的平移不变部分起作用。"
         }
       },
+      "review": {
+        "boundary_cases": "The model and target include N = 2 with both periodic bonds. One site contributes only trivial translation. The spin-1 operators use all five exponents and both signs.",
+        "correspondence": {
+          "conclusion": "The two operators Σ⁺ and Σ⁻ each annihilate ψ.",
+          "correspondence": "Tensor basis words become functions Fin N → Fin 3. Matrix row-column products implement the tensor entries of the global operators. Local bonds act as identity at spectator sites. The shift of a word moves each letter to the succeeding site, so translated coefficients are read at the inverse-shifted word.",
+          "definitions": "The Motzkin paper defines the ordered spin basis and unit-entry local matrices in Eq. (2.1), the U, D and F projectors in Eq. (2.4), the cyclic Hamiltonian in Eq. (3.1), the shift in Eq. (3.4), and the signed global sums in Eq. (3.7), using the PDF equation numbering.",
+          "hypotheses": "Take any N ≥ 2, nonzero vector ψ in the periodic spin-1 Hilbert space, and common energy and one-site translation eigenvalues E and c, with c ≠ 1.",
+          "reviewer": "site-review-e2K0isB0G8v7G_C-yAVtjuXxc4MZv-OKg3ew01bxxQU",
+          "scope": "This is the spin-1 counterpart of the Fredkin conjecture. Both signs are asserted at every admissible chain length, and the quantifier includes every energy and every nontrivial translation sector. The Motzkin model's own Conjecture 2 concerns fixed ground-state ladders and commutation.",
+          "source_statement": "Andrei G. Pronko, Symmetries of the periodic Fredkin chain, arXiv:2507.18291v2, §5, printed page 12, paragraph beginning “Conjecture 1 can also be formulated”, transfers §3.1 Conjecture 1 to the periodic Motzkin chain. Reference [25] gives the concrete spin-1 model, arXiv:2504.00835v3."
+        },
+        "dependencies": "The two fixed arXiv preprints, the original publication revision, and the topic’s Lean 4.35.0 environment with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "All periodic chain lengths N ≥ 2, the entire complex tensor-product space on the three letters, and all common eigensectors with c ≠ 1.",
+        "evidence": {
+          "audit_sha256": "115a8563ff0f586c512cbfe0655dcaf67174d5c67f77fec4659fbd8b407878a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32d4c2fb99105f7015d00f55fb1e218b57848b0237507538be3f729a1f15b937"
+        },
+        "nonvacuity": "At N = 2 the vector |uf⟩ − |fu⟩ has translation eigenvalue −1 and energy 2: each ordered bond acts by its U summand as the identity on this vector. For every N ≥ 2 the translation also has an orbit of length N on words with one u and all other letters f. Its Fourier modes have nonunit translation eigenvalues. As the Hamiltonian is Hermitian and commutes with translation, it has eigenvectors in each such sector.",
+        "preparer": "site-publication-ec39ff739106cd2e71f751fd5073fa1c1998099d",
+        "reviewer": "site-review-e2K0isB0G8v7G_C-yAVtjuXxc4MZv-OKg3ew01bxxQU",
+        "source_sha256": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f",
+        "target_digest": "eedd5371a451fbdd67015e0ba703c996edc91abfa9dadbca60f408c6296d46e5"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "ec39ff739106cd2e71f751fd5073fa1c1998099d",
         "sha256": "3642b1eaaf6793d5f717e6dd5312fd69e8543395e7eceb3bb87fb371d9a1a93f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eedd5371a451fbdd67015e0ba703c996edc91abfa9dadbca60f408c6296d46e5"
     }
   }
